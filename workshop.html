@@ -1382,7 +1382,7 @@
       }
     });
   }, { threshold: 0.5 });
-  stats.forEach(el => observer.observe(el), statsObserver.observe(el));
+  stats.forEach(el => statsObserver.observe(el));
 
   // Draw-on checkmarks when card enters view
   const card = document.getElementById('book');
