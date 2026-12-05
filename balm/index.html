@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome Home Balm · Handgemaakt in de Vlaamse Ardennen</title>
+<meta name="description" content="Bloemen uit onze tuin, 8 weken getrokken in olie, met de hand gemaakt in de Vlaamse Ardennen. Welcome Home Balm, €12. Het kerstcadeau dat in juli begon.">
+<meta property="og:title" content="Welcome Home Balm · Dit kerstcadeau is in juli begonnen">
+<meta property="og:description" content="Bloemen uit onze tuin, 8 weken getrokken in olie, met de hand gemaakt in de Vlaamse Ardennen. €12.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     AANPASSEN: vul deze waarden in (zoek op "VUL IN")
+     ============================================================ */
+  :root{
+    --parchment:#f4ecdc;
+    --parchment-deep:#ebdfc6;
+    --ink:#1c1a17;
+    --ink-soft:#4a443b;
+    --gold:#b08a3e;
+    --gold-deep:#8c6a28;
+    --line:rgba(28,26,23,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Inter,system-ui,sans-serif;
+    background:var(--parchment);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:680px;margin:0 auto}
+
+  /* top bar */
+  .topbar{
+    background:var(--ink);color:var(--parchment);
+    text-align:center;font-size:14px;letter-spacing:.04em;
+    padding:10px 16px;
+  }
+  .topbar strong{color:#e2c27f;font-weight:600}
+
+  /* hero */
+  .hero{padding:64px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .eyebrow{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:600;margin-bottom:18px;
+  }
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+    font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-.01em;
+    margin-bottom:22px;
+  }
+  h1 em{font-style:italic;color:var(--gold-deep);font-weight:500}
+  .lead{font-size:19px;color:var(--ink-soft);max-width:30em;margin-bottom:30px}
+  .price-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .price{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:600;line-height:1}
+  .price small{font-family:Inter,sans-serif;font-size:14px;color:var(--ink-soft);font-weight:400;display:block;margin-top:6px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--ink);color:var(--parchment);text-decoration:none;
+    padding:16px 26px;border-radius:999px;font-weight:600;font-size:16px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{background:#000;transform:translateY(-1px)}
+  .btn svg{width:18px;height:18px}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-gold:hover{background:#c49b4a}
+
+  .product{
+    position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 30%, #fbf5e8 0%, var(--parchment-deep) 70%);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .product img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .product svg{width:78%;height:auto}
+  .stamp{
+    position:absolute;top:18px;right:18px;
+    width:96px;height:96px;border-radius:50%;
+    background:var(--ink);color:#e2c27f;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;font-size:10px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;
+    transform:rotate(-10deg);z-index:2;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+  }
+  .stamp b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;letter-spacing:0;text-transform:none;font-weight:600}
+
+  /* timeline */
+  .band{background:var(--ink);color:var(--parchment);padding:80px 0}
+  .band h2{color:var(--parchment)}
+  h2{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+    font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin-bottom:14px;
+  }
+  .sub{color:var(--ink-soft);font-size:18px;margin-bottom:44px}
+  .band .sub{color:#cfc5b2}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+  .step{border-top:1px solid rgba(226,194,127,.45);padding-top:20px}
+  .step .when{
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;color:#e2c27f;
+    font-weight:600;margin-bottom:6px;
+  }
+  .step p{color:#e9e1d1;font-size:16px}
+
+  /* sections */
+  section.pad{padding:88px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .list{list-style:none;margin-top:8px}
+  .list li{
+    padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative;
+  }
+  .list li::before{
+    content:"";position:absolute;left:4px;top:22px;width:12px;height:12px;
+    border:1.5px solid var(--gold);transform:rotate(45deg);
+  }
+  .list li strong{display:block;font-weight:600}
+  .list li span{color:var(--ink-soft);font-size:16px}
+
+  .card{
+    background:#fbf6ea;border:1px solid var(--line);border-radius:6px;padding:32px;
+  }
+  .card h3{
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;margin-bottom:10px;
+  }
+  .card p{color:var(--ink-soft);margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--gold-deep);margin-bottom:14px;
+  }
+  .badge svg{width:18px;height:18px}
+
+  .quote{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+    font-size:clamp(26px,3.4vw,36px);line-height:1.3;text-align:center;
+    max-width:760px;margin:0 auto;color:var(--ink);
+  }
+  .quote-by{text-align:center;margin-top:18px;color:var(--ink-soft);font-size:15px;letter-spacing:.04em}
+
+  /* order */
+  .order{background:var(--parchment-deep);padding:88px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .order-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px 0 40px}
+  .ostep{background:var(--parchment);border:1px solid var(--line);border-radius:6px;padding:26px}
+  .ostep .n{
+    width:36px;height:36px;border-radius:50%;background:var(--ink);color:#e2c27f;
+    display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:14px;
+  }
+  .ostep p{color:var(--ink-soft);font-size:16px}
+  .ostep code{
+    font-family:Inter,sans-serif;font-weight:700;background:var(--ink);color:#e2c27f;
+    padding:2px 8px;border-radius:4px;letter-spacing:.06em;
+  }
+  .deadline{
+    display:inline-block;margin-top:18px;font-size:15px;color:var(--ink);
+    border:1px dashed var(--gold-deep);padding:10px 16px;border-radius:6px;
+  }
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{
+    cursor:pointer;list-style:none;font-weight:600;font-size:18px;
+    display:flex;justify-content:space-between;gap:16px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold-deep);font-size:24px;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--ink-soft);margin-top:10px;max-width:40em}
+
+  footer{background:var(--ink);color:#cfc5b2;padding:56px 0 40px;font-size:15px}
+  footer .brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--parchment);font-weight:600}
+  footer a{color:#e2c27f}
+  .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
+  .small{font-size:13px;color:#9c9384;margin-top:28px}
+
+  /* sticky mobile cta */
+  .sticky{
+    display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;
+    background:var(--ink);color:var(--parchment);border-radius:999px;
+    padding:10px 10px 10px 22px;align-items:center;justify-content:space-between;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .sticky span{font-weight:600}
+  .sticky .btn{padding:11px 18px;font-size:15px}
+
+  @media (max-width:860px){
+    .hero{padding:36px 0 56px}
+    .hero-grid,.two{grid-template-columns:1fr;gap:36px}
+    .hero-grid .product{order:-1;max-width:440px;width:100%;margin:0 auto}
+    .steps{grid-template-columns:1fr 1fr}
+    .order-steps{grid-template-columns:1fr}
+    section.pad,.order,.band{padding:64px 0}
+    .sticky{display:flex}
+    body{padding-bottom:80px}
+  }
+  @media (max-width:480px){
+    .steps{grid-template-columns:1fr}
+    .stamp{width:84px;height:84px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">🎄 Bestel vóór <strong>15 december</strong> voor levering vóór Kerst <!-- VUL IN: je laatste besteldatum --></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Welcome Home Balm</p>
+      <h1>Dit kerstcadeau is in <em>juli</em> begonnen.</h1>
+      <p class="lead">Bloemen geplukt in onze eigen tuin. Acht weken getrokken in olie. Met de hand tot balsem gemaakt, hier in de Vlaamse Ardennen. Een stukje zomer in een potje, om cadeau te doen of om zelf te houden.</p>
+      <div class="price-row">
+        <div class="price">€12<small>per potje · <!-- VUL IN: inhoud, bv. 30 ml -->30 ml</small></div>
+        <a class="btn" href="https://buy.stripe.com/aFacN50g6eyX5oRamefIs01">
+          Bestel nu
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="stamp"><b>8</b>weken<br>getrokken</div>
+      <!-- FOTO: zet je productfoto als balm.jpg naast dit bestand en verwijder de commentaartekens hieronder -->
+      <!-- <img src="balm.jpg" alt="Welcome Home Balm, potje met bloemen"> -->
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="lid" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#2a2722"/><stop offset="1" stop-color="#14120f"/>
+          </linearGradient>
+        </defs>
+        <!-- flowers -->
+        <g stroke="#8c6a28" stroke-width="1.4" fill="none" opacity=".9">
+          <path d="M60 210 C70 150, 80 120, 96 86"/>
+          <path d="M240 214 C232 160, 222 132, 206 100"/>
+          <path d="M150 120 C150 90, 152 70, 156 46"/>
+        </g>
+        <g fill="#e0a83a">
+          <g transform="translate(96 82)">
+            <ellipse rx="5" ry="14" transform="rotate(0)"/><ellipse rx="5" ry="14" transform="rotate(30)"/><ellipse rx="5" ry="14" transform="rotate(60)"/><ellipse rx="5" ry="14" transform="rotate(90)"/><ellipse rx="5" ry="14" transform="rotate(120)"/><ellipse rx="5" ry="14" transform="rotate(150)"/>
+            <circle r="6" fill="#8c5a1c"/>
+          </g>
+          <g transform="translate(206 96) scale(.85)">
+            <ellipse rx="5" ry="14"/><ellipse rx="5" ry="14" transform="rotate(30)"/><ellipse rx="5" ry="14" transform="rotate(60)"/><ellipse rx="5" ry="14" transform="rotate(90)"/><ellipse rx="5" ry="14" transform="rotate(120)"/><ellipse rx="5" ry="14" transform="rotate(150)"/>
+            <circle r="6" fill="#8c5a1c"/>
+          </g>
+          <g transform="translate(156 42) scale(.7)">
+            <ellipse rx="5" ry="14"/><ellipse rx="5" ry="14" transform="rotate(30)"/><ellipse rx="5" ry="14" transform="rotate(60)"/><ellipse rx="5" ry="14" transform="rotate(90)"/><ellipse rx="5" ry="14" transform="rotate(120)"/><ellipse rx="5" ry="14" transform="rotate(150)"/>
+            <circle r="6" fill="#8c5a1c"/>
+          </g>
+        </g>
+        <!-- tin -->
+        <ellipse cx="150" cy="250" rx="92" ry="14" fill="rgba(0,0,0,.12)"/>
+        <rect x="62" y="176" width="176" height="70" rx="8" fill="#d9c9a6"/>
+        <rect x="56" y="160" width="188" height="40" rx="10" fill="url(#lid)"/>
+        <rect x="56" y="160" width="188" height="6" rx="3" fill="#3a352d"/>
+        <text x="150" y="186" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="17" fill="#e2c27f" letter-spacing="2">WELCOME HOME</text>
+        <text x="150" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4a443b" letter-spacing="3">BALM · VLAAMSE ARDENNEN</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- TIMELINE -->
+<section class="band">
+  <div class="wrap">
+    <h2>Van tuin tot potje</h2>
+    <p class="sub">Snel gaat het niet. Daarom is het goed.</p>
+    <div class="steps">
+      <div class="step"><div class="when">Juli</div><p>We plukken de bloemen in onze eigen tuin, op een droge, zonnige ochtend.</p></div>
+      <div class="step"><div class="when">Drogen</div><p>Eerst laten we ze goed drogen. Water in olie wil je niet.</p></div>
+      <div class="step"><div class="when">8 weken</div><p>De bloemen trekken in olie. Wij doen niets. Ze doen het werk.</p></div>
+      <div class="step"><div class="when">Nu</div><p>Met de hand tot balsem gemaakt, gegoten en gelabeld. Klaar om cadeau te doen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT / WHY -->
+<section class="pad">
+  <div class="wrap two">
+    <div>
+      <h2>Wat zit erin</h2>
+      <p class="sub" style="margin-bottom:20px">Kort lijstje. Zo hoort het.</p>
+      <!-- VUL IN: je echte ingrediënten (exact zoals op je etiket) -->
+      <ul class="list">
+        <li><strong>Bloemen uit onze tuin</strong><span>8 weken getrokken in olie</span></li>
+        <li><strong>Plantaardige olie</strong><span>de basis van het maceraat</span></li>
+        <li><strong>Bijenwas</strong><span>voor een stevige, zachte balsem</span></li>
+        <li><strong>[ingrediënt]</strong><span>[waarom het erin zit]</span></li>
+      </ul>
+      <p style="margin-top:18px;color:var(--ink-soft);font-size:15px">Volledige ingrediëntenlijst (INCI) staat op het potje.</p>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:24px">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          Officieel geregistreerd
+        </span>
+        <h3>Handgemaakt, en toch volgens de regels</h3>
+        <p>Onze balsem heeft een veiligheidsrapport en is geregistreerd in het Europese cosmeticaportaal (CPNP), zoals de wet het vraagt voor elk cosmetisch product.</p>
+        <p>Thuisgemaakt betekent bij ons niet "ongeveer". Het betekent: met zorg, en volgens het boekje.</p>
+      </div>
+      <div class="card">
+        <h3>Waarvoor gebruik je het?</h3>
+        <p>Voor handen die de hele dag werken. Voor droge plekjes als het buiten vriest. Voor dat moment 's avonds als je thuiskomt en even voor jezelf zorgt.</p>
+        <p>Een klein beetje is genoeg. Opwarmen tussen je vingers en inmasseren.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY QUOTE -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <p class="quote">"Ik heb 25 jaar in hotels gewerkt. Het mooiste aan thuiskomen was altijd dat iemand aan je gedacht had. Dat zit in dit potje."</p>
+    <p class="quote-by">Sandra · Kruiden Zonder Zever</p>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="bestellen">
+  <div class="wrap">
+    <div class="narrow" style="text-align:center">
+      <h2>Zo bestel je</h2>
+      <p class="sub" style="margin-bottom:0">Drie klikken. Wij doen de rest.</p>
+    </div>
+    <div class="order-steps">
+      <div class="ostep"><div class="n">1</div><p>Klik op de knop en kies hoeveel potjes je wilt.</p></div>
+      <div class="ostep"><div class="n">2</div><p>Kies verzending of ophalen in Welden, en betaal met Bancontact of kaart.</p></div>
+      <div class="ostep"><div class="n">3</div><p>Wij pakken met zorg in en laten je weten wanneer je balsem onderweg is.</p></div>
+    </div>
+    <div style="text-align:center">
+      <a class="btn btn-gold" href="https://buy.stripe.com/aFacN50g6eyX5oRamefIs01" style="font-size:17px;padding:18px 30px">
+        Bestel nu · €12 + verzending
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p style="margin-top:16px;color:var(--ink-soft);font-size:15px">
+        Liever een berichtje? Stuur <code style="font-family:Inter,sans-serif;font-weight:700;background:var(--ink);color:#e2c27f;padding:2px 8px;border-radius:4px;letter-spacing:.06em">BALM</code> in een
+        <!-- VUL IN: je Instagram-gebruikersnaam (zonder @) -->
+        <a href="https://ig.me/m/intheflemishardennes" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">DM op Instagram</a>.
+      </p>
+      <span class="deadline">🎄 Bestel vóór <strong>15 december</strong> voor levering vóór Kerst</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pad">
+  <div class="wrap narrow">
+    <h2 style="margin-bottom:20px">Vragen</h2>
+    <details>
+      <summary>Wat kost verzending?</summary>
+      <!-- VUL IN -->
+      <p>Verzending binnen België: €[x]. Ophalen bij ons in Welden (Oudenaarde) kan ook, gratis.</p>
+    </details>
+    <details>
+      <summary>Kan het als cadeau verpakt worden?</summary>
+      <p>Ja. Stuur ons na je bestelling een berichtje, dan pakken we het in. Wil je er een kaartje bij? Geef ons de tekst door.</p>
+    </details>
+    <details>
+      <summary>Hoe lang is het houdbaar?</summary>
+      <!-- VUL IN -->
+      <p>De houdbaarheidsdatum staat op het potje. Koel en droog bewaren, niet in volle zon.</p>
+    </details>
+    <details>
+      <summary>Is het geschikt voor gevoelige huid?</summary>
+      <p>Iedere huid is anders. Heb je een gevoelige huid of allergieën, test dan eerst een klein beetje op de binnenkant van je pols. Bekijk ook de ingrediëntenlijst op het potje.</p>
+    </details>
+    <details>
+      <summary>Wie zijn jullie?</summary>
+      <p>Wij zijn Sandra en Steven. We bouwden een boerderij in de Vlaamse Ardennen op kale grond, en kweken er onze eigen kruiden en bloemen. Sandra is herborist in opleiding en deelt wat ze leert in Kruiden Zonder Zever: kruidenkennis zonder woo, met de wetenschap erbij.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">Kruiden Zonder Zever</div>
+        <p style="margin-top:8px">Kruidenkennis zonder zever. Gratis community op Skool.</p>
+      </div>
+      <a class="btn btn-gold" href="https://www.skool.com/kruiden" target="_blank" rel="noopener">Word gratis lid</a>
+    </div>
+    <p class="small">Handgemaakt in Welden, Oudenaarde · Vlaamse Ardennen · © 2026</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <span>Welcome Home Balm · €12</span>
+  <a class="btn btn-gold" href="https://buy.stripe.com/aFacN50g6eyX5oRamefIs01">Bestellen</a>
+</div>
+
+</body>
+</html>
